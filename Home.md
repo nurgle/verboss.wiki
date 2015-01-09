@@ -10,7 +10,11 @@ _verboss_ is a game engine, that interprets lua code in runtime. So, when it sta
 * cleanup
  
  For example:
-`
+
+
+
+
+
 Scene = {}
 
 function Scene.load()
@@ -28,4 +32,3 @@ end
 function Scene.cleanup()
     print 'Scene cleanup'
 end
-`
