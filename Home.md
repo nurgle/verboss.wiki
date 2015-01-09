@@ -13,7 +13,7 @@ For example:
 
 
 
-`Scene = {}`
+`Scene = {}
 
 function Scene.load()
     print 'Scene loaded'
@@ -29,4 +29,4 @@ end
 
 function Scene.cleanup()
     print 'Scene cleanup'
-end
+end`
