@@ -13,20 +13,21 @@ For example:
 
 
 
-`Scene = {}`
+```lua
+Scene = {}
 
-`function Scene.load()`
-    `print 'Scene loaded'`
-`end`
+function Scene.load()
+    print 'Scene loaded'
+end
 
-`function Scene.update(dt)`
-    `print ('Scene is updating with time ' .. dt)`
-`end`
+function Scene.update(dt)
+    print ('Scene is updating with time ' .. dt)
+end
 
-`function Scene.render()`
-    `print 'Scene is rendering'`
-`end`
+function Scene.render()
+    print 'Scene is rendering'
+end
 
-`function Scene.cleanup()`
-    `print 'Scene cleanup'`
-`end`
+function Scene.cleanup()
+    print 'Scene cleanup'
+end```
