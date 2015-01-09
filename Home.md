@@ -56,7 +56,7 @@ What is and entity? Its a game object with different components. Currently, verb
 **AnimationComponent** contains:
 * animation names and frames to this animation
 
-To create an entity you must write a lua file with the entity name. Example:
+To create an entity first you must write a lua file with the entity name. But this file contains only info about the entity. This is NOT an object. The concrete entity object you can create manually from an file, that descripts the entity or the engine will create all automatic. Example:
 ```lua
 local playerSize = { x = 384 / 12, y = 256 / 8 }
 
@@ -85,3 +85,5 @@ test_entity2 = {
     }
 }
 ```
+
+The engine creates the entity automatic, when loads the tile map. It is parsing for a property _'entity_name'_ which is the name of the table, that descripts the entity. Manually creating entities is currently deprecated.
