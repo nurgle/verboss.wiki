@@ -87,3 +87,49 @@ test_entity2 = {
 ```
 
 The engine creates the entity automatic, when loads the tile map. It is parsing for a property _'entity_name'_ which is the name of the table, that descripts the entity. Manually creating entities is currently deprecated.
+
+# How to move an entity? (camera and input)
+To move an entity you must write a special controller. The controller is a table with many actions. The action contains a callback, which will be process the entity, which attached this controller. To attach a controller to an entity, add a property in tiled map editor to the entity _'controller'_ and the controller table name. Example:
+
+```lua
+player1_input = {    
+    move_left = {
+        hid = 'keyboard',
+        key = 'Left',
+        actionType = 'hold',
+        callback = function (this)
+            local vel = this.body.linearVelocity
+            local force = 0
+                
+            if (vel.x > -2.5) then 
+                force = -10 
+            end
+                
+            this.body:applyForceToCenter (vgb.b2Vec2(force, 0), true)
+            end
+        end
+    }
+}
+```
+This controller contains an action 'move_left'. **hid** currently is only keyboard available. **key** is converted by thor::toKeyboardKey. **actionType** is same as in thor input api. The callback will be invoked each frame and move the body by the given force (read more about box2d if it is too complicated)
+
+# Collision events
+To interact with other entities the engine has collision events. Its a callback, that will be called, when two entities with physics bodies collide. Example:
+```lua
+function collisionCallback(event)
+    if (event.type == 'CollisionBegan') then
+        local left = vgb.entityManager:getEntityFromBody (event.left.body)
+        local right= vgb.entityManager:getEntityFromBody (event.right.body)
+
+        if (left:getProperty ('type') == 'basic_type' and left:getProperty ('name') == 'player') then
+            left:setProperty ('onGround', 'true')
+        
+        elseif (right:getProperty ('type') == 'basic_type' and right:getProperty ('name') == 'player') then
+            right:setProperty ('onGround', 'true')
+        end
+    end
+end
+
+...in scene.load function
+vgb.physicsSystem:addCollisionCallback (collisionCallback)
+```
