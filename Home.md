@@ -28,7 +28,9 @@ end
 
 function Scene.cleanup()
     print 'Scene cleanup'
-end```
+end
+```
+
 
 The **load** callback for current scene and the **cleanup** callback for the previous scene will be called each time, when the user is changing the scene. The **update** callback will called each frame and **render** callback each render step. (Currently **render** callback is deprecated).
 
