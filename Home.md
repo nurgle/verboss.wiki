@@ -15,7 +15,7 @@ _verboss_ is a game engine, that interprets lua code in runtime. So, when it sta
 
 
 
-Scene = {}
+    Scene = {}
 
 function Scene.load()
     print 'Scene loaded'
