@@ -9,10 +9,8 @@ _verboss_ is a game engine, that interprets lua code in runtime. So, when it sta
 * update
 * render 
 * cleanup
+
 For example:
-
-
-
 ```lua
 Scene = {}
 
