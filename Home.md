@@ -113,6 +113,13 @@ player1_input = {
 ```
 This controller contains an action 'move_left'. **hid** currently is only keyboard available. **key** is converted by thor::toKeyboardKey. **actionType** is same as in thor input api. The callback will be invoked each frame and move the body by the given force (read more about box2d if it is too complicated)
 
+To attach a camera to a entity do this:
+```lua
+player = vgb.entityManager:getEntityByName('player')
+vgb.camera:centerViewEntity(player)
+```
+To get a entity by name you must specify the entity name in tiled map editor
+
 # Collision events
 To interact with other entities the engine has collision events. Its a callback, that will be called, when two entities with physics bodies collide. Example:
 ```lua
