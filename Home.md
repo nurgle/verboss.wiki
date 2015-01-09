@@ -29,3 +29,57 @@ end
 function Scene.cleanup()
     print 'Scene cleanup'
 end```
+
+The **load** callback for current scene and the **cleanup** callback for the previous scene will be called each time, when the user is changing the scene. The **update** callback will called each frame and **render** callback each render step. (Currently **render** callback is deprecated).
+
+# How works the resource manager?
+_verboss_ will load each asset only once. So, if you loading a tile map in your code twice  `vgb.resourceManager:loadTileMap('map', 'assets/bigMap.tmx')`  in memory it will store only one instance of the tilemap. How to draw the tile map? Its very simple! Just load the tilemap as I showed and assign it to the tile map system. But before you must create a physics world. Example: ```lua
+vgb.physicsSystem:createWorld(0, -10)
+vgb.tileMapSystem.tileMap  = vgb.resourceManager:loadTileMap('map', 'assets/bigMap.tmx')```
+Verboss will process it and draw.
+
+# Entities and entity manager
+What is and entity? Its a game object with different components. Currently, verboss entities can have those components:
+* GraphicsComponent
+* PhysicsComponent
+* AnimationComponent
+
+**GraphicsComponent** contains:
+* filename - the sprite will be loaded from this filename
+* renderOrder
+
+**PhysicsComponent** contains:
+* (see test_entity.lua from examples)
+
+**AnimationComponent** contains:
+* animation names and frames to this animation
+
+To create an entity you must write a lua file with the entity name. Example:
+```lua
+local playerSize = { x = 384 / 12, y = 256 / 8 }
+
+test_entity2 = {
+    type = 'basic_type',
+
+    GraphicsComponent = {
+        filename = 'assets/player2.png',
+        renderOrder = 1
+    },
+
+    PhysicsComponent = {
+        type = 'dynamic',
+        restitution = 0.1,
+        friction = 0.2,
+        awake  = false
+    },
+
+    AnimationComponent = {
+        walkLeft = {
+            time = 0.3,
+            { 0, playerSize.y, playerSize.x, playerSize.y },
+            { playerSize.x, playerSize.y, playerSize.x, playerSize.y },
+            { playerSize.x * 2, playerSize.y, playerSize.x, playerSize.y }
+        }
+    }
+}
+```
